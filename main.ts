@@ -23,7 +23,10 @@ if (!source) {
   process.exit(1);
 }
 
-const outDir = process.env.OUTPUT_DIR || "/output";
+// Output dir precedence: explicit OUTPUT_DIR (grader), then
+// MAKEFUN_OUTPUT_DIR (local validator), then the grader default /output.
+const outDir =
+  process.env.OUTPUT_DIR || process.env.MAKEFUN_OUTPUT_DIR || "/output";
 try {
   mkdirSync(outDir, { recursive: true });
   copyFileSync(source, join(outDir, "PREDICTED.json"));
